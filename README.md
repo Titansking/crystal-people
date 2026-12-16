@@ -1,5 +1,7 @@
 # Crystal People (Lite)
 
+**Live demo:** https://crystal-people-nu.vercel.app · [Technical document](docs/TECHNICAL.md) · [AI note](docs/AI_NOTE.md)
+
 Monthly performance check-ins for a 20-person team at Crystal Group.
 Managers score each employee 1–5 on **Output Quality**, **Attendance** and **Teamwork** and write a comment. Employees see their score history and feedback as a timeline.
 
