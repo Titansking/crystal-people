@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
+// Every page here is per-user (session cookie), so all routes render dynamically.
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
   turbopack: {
     rules: {
       "*.css": {
