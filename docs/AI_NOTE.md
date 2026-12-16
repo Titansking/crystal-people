@@ -14,3 +14,9 @@ A key design choice: **numbers are computed in code, and the model only explains
 - **Bias analytics across the team:** detect patterns over many reviews (for example, harsher teamwork scores for one group, or one employee always getting shorter comments) rather than one review at a time.
 - **Employee side of the conversation:** let employees acknowledge a review, reply, or self-assess before it's finalised, and have AI prepare 1:1 agendas from both sides.
 - **Streaming and an audit trail:** stream drafts token by token, and keep version history of edited reviews, recording which parts were AI-drafted.
+
+**Other remarks**
+- **How to try it:** on the login page, pick **Ananya Mehta** (manager), choose any employee marked *Pending*, type a few rough notes and click **Draft comment**, then **Submit**. Sign out and pick that employee to see their timeline and AI growth summary.
+- The app is preloaded with 6 months of demo reviews (July–December 2026), and 14 employees are still pending for December, so there is something to review.
+- AI runs on Groq's free tier (`openai/gpt-oss-120b`). The model is set by an environment variable, so it can switch to Gemini without code changes.
+- Security: all database access runs on the server, Supabase Row Level Security blocks the public key, and the AI key never reaches the browser.

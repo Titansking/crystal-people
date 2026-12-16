@@ -1,4 +1,4 @@
-# Crystal People (Lite): Technical Document
+# Crystal People (Lite): Technical Document & User Guide
 
 **Live:** https://crystal-people-nu.vercel.app · **Code:** https://github.com/Titansking/crystal-people
 
@@ -51,3 +51,39 @@ All AI calls go through a single `chatJSON()` helper. It uses JSON mode, validat
 
 ## Running locally
 `npm i` → copy `.env.example` to `.env.local` → run `supabase/schema.sql` in the Supabase SQL editor → `npm run seed` → `npm run dev`.
+
+---
+
+# User Guide
+
+**Open:** https://crystal-people-nu.vercel.app. No password is needed (prototype sign-in).
+
+## Signing in
+- **Manager:** click **Ananya Mehta (Operations Manager)** at the top.
+- **Employee:** click any of the 20 employee cards, or search by name, role or team.
+- Use **Sign out** (top right) to switch users.
+
+## Manager: reviewing the team
+1. **Pick the month** with *Review month* at the top right. It defaults to the current month, and earlier months can be filled in too.
+2. The **summary cards** show how many people are reviewed, the team average, the weakest dimension and how many people need support (overall ≤ 2.5).
+3. In the **team list** on the left, use *Pending* to see who still needs a review. Click a person to open their review form.
+4. **Score** Output Quality, Attendance and Teamwork from 1 to 5. Hover a number to see its meaning. *Last: n* shows last month's score.
+5. **Write the comment** directly, or use AI:
+   - Type rough notes under **Quick notes** (e.g. *"late 3x first week, closed audit early, helped new hire"*) and click **Draft comment**.
+   - The draft appears in the comment box. Edit it freely or click **Undo**. A yellow hint lists any dimension your notes gave no example for.
+6. Click **Submit review**. The **AI check** runs first:
+   - If the review is fair and specific, it saves right away.
+   - If not, it lists the problems (score doesn't match comment, too vague, no clear next step, personal language, or a big score change that isn't explained) with suggestions. Edit and submit again, or click **Submit anyway**.
+   - You can also run **Check with AI** at any time without submitting.
+7. Submitting the same person and month again **updates** that review (one review per person per month). Use **Next pending →** to move on.
+8. Below the form, **Growth summary → Generate** prepares an AI brief for a 1:1, followed by the person's trend chart and past reviews.
+
+## Employee: viewing your progress
+- The **top cards** show your latest overall and per-dimension scores, with the change since last month.
+- **Growth summary (AI)** shows what's improving, what to watch, recurring feedback from your manager and **one focus area** with a concrete action for next month. It updates automatically when a new review arrives.
+- **Score trend** charts all three dimensions month by month.
+- The **review timeline** lists every month (newest first) with scores, your manager's full comment, the reviewer's name and the date.
+
+## Notes
+- AI features need the Groq API. If it is unavailable, drafting and summaries show a retry message, and the pre-submit check falls back to basic rule-based checks, so reviews can always be submitted.
+- Demo data covers July–December 2026, and 14 employees are pending for December.
