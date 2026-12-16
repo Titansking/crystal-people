@@ -62,7 +62,7 @@ export default async function EmployeePage() {
                   <Timeline reviews={reviews} />
                 </section>
               </div>
-              <aside className="lg:sticky lg:top-20 lg:self-start">
+              <aside className="order-first lg:order-none lg:sticky lg:top-20 lg:self-start">
                 <GrowthSummary employeeId={user.id} audience="employee" reviewCount={reviews.length} />
               </aside>
             </div>

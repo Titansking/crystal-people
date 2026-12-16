@@ -6,7 +6,7 @@ import type { z } from "zod";
 // (https://generativelanguage.googleapis.com/v1beta/openai, gemini-2.5-flash) instead.
 
 const BASE_URL = process.env.AI_BASE_URL || "https://api.groq.com/openai/v1";
-export const AI_MODEL = process.env.AI_MODEL || "llama-3.3-70b-versatile";
+export const AI_MODEL = process.env.AI_MODEL || "openai/gpt-oss-120b";
 
 export class AiUnavailableError extends Error {}
 
@@ -26,7 +26,7 @@ interface ChatOptions<T> {
  * Ask the model for a JSON object and validate it with zod.
  * Retries once when the model returns malformed or off-schema JSON.
  */
-export async function chatJSON<T>({ system, user, schema, temperature = 0.3, maxTokens = 900 }: ChatOptions<T>): Promise<T> {
+export async function chatJSON<T>({ system, user, schema, temperature = 0.3, maxTokens = 2500 }: ChatOptions<T>): Promise<T> {
   if (!isAiConfigured()) throw new AiUnavailableError("AI_API_KEY is not set");
 
   let lastError = "";
@@ -44,6 +44,8 @@ export async function chatJSON<T>({ system, user, schema, temperature = 0.3, max
           temperature,
           max_tokens: maxTokens,
           response_format: { type: "json_object" },
+          // gpt-oss models reason before answering; keep it short for snappy UI.
+          ...(AI_MODEL.includes("gpt-oss") ? { reasoning_effort: "low" } : {}),
           messages: [
             { role: "system", content: system },
             {

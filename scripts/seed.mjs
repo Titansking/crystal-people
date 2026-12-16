@@ -56,6 +56,7 @@ const lines = {
     mid: [
       "Your work is generally accurate and complete, though a couple of tasks needed small corrections after review.",
       "Output met the expected standard; the next step is catching edge cases before handing work over.",
+      "Deliverables were on time and mostly correct; one summary sheet needed a second pass for formatting and totals.",
     ],
     high: [
       "The quality of your work was excellent — deliverables arrived complete, well checked and ready to use.",
@@ -71,6 +72,7 @@ const lines = {
     mid: [
       "Attendance was acceptable, with a few late starts; please flag any delays on the team channel early.",
       "You were mostly on time and available, with one or two late arrivals.",
+      "Availability was fine overall, though you joined two client calls a few minutes late.",
     ],
     high: [
       "You were punctual and reliably available throughout the month, including during the busy close period.",
@@ -85,6 +87,7 @@ const lines = {
     mid: [
       "You collaborate well when asked, and could take more initiative in helping teammates who are stuck.",
       "Teamwork was solid; sharing progress updates more proactively would help the rest of the team plan.",
+      "You worked well with the team on the month-end tasks; speaking up earlier when you are blocked would help.",
     ],
     high: [
       "You were a real asset to the team — you onboarded our new joiner and regularly helped others unblock their work.",
@@ -100,9 +103,14 @@ const focus = {
 };
 const level = (s) => (s <= 2 ? "low" : s === 3 ? "mid" : "high");
 
+let lastUsed = {};
 function comment(scores, prev) {
   const dims = ["output_quality", "attendance", "teamwork"];
-  const parts = dims.map((d) => pick(lines[d][level(scores[d])]));
+  if (!prev) lastUsed = {};
+  const parts = dims.map((d) => {
+    const pool = lines[d][level(scores[d])].filter((l) => l !== lastUsed[d]);
+    return (lastUsed[d] = pick(pool));
+  });
   for (const d of dims) {
     if (prev && scores[d] - prev[d] >= 1) parts.push(`Good to see your ${labels[d]} improve since last month.`);
     if (prev && prev[d] - scores[d] >= 2) parts.push(`Your ${labels[d]} dropped noticeably compared with last month, and we should discuss what changed.`);

@@ -3,7 +3,7 @@
 Monthly performance check-ins for a 20-person team at Crystal Group.
 Managers score each employee 1–5 on **Output Quality**, **Attendance** and **Teamwork** and write a comment. Employees see their score history and feedback as a timeline.
 
-**Stack:** Next.js 16 (React 19, App Router) · Supabase (Postgres) · Groq free API (Llama 3.3 70B), with Gemini as a drop-in alternative · Tailwind · Recharts · deployed on Vercel.
+**Stack:** Next.js 16 (React 19, App Router) · Supabase (Postgres) · Groq free API (OpenAI gpt-oss-120b), with Gemini as a drop-in alternative · Tailwind · Recharts · deployed on Vercel.
 
 ## Where AI is used
 
